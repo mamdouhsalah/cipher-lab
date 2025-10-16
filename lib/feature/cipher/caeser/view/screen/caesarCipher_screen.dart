@@ -72,7 +72,7 @@ class CaesarCipherPage extends StatelessWidget {
                   SizedBox(width: 12.w),
                   Column(
                     children: [
-                      const Text("Break Mode"),
+                      const Text("Auto-break"),
                       Switch(
                         activeColor: Colors.amber,
                         value: provider.isBreakMode,
@@ -97,9 +97,11 @@ class CaesarCipherPage extends StatelessWidget {
                       onPressed: () async {
                         try {
                           await provider.processText(true);
-                          // حفظ في historyProvider بعد كل عملية
                           await historyProvider.loadHistory();
-                          showCustomSnackBar(context, "Encrypted successfully!");
+                          showCustomSnackBar(
+                            context,
+                            "Encrypted successfully!",
+                          );
                         } catch (e) {
                           showCustomSnackBar(context, e.toString());
                         }
@@ -125,7 +127,10 @@ class CaesarCipherPage extends StatelessWidget {
                         try {
                           await provider.processText(false);
                           await historyProvider.loadHistory();
-                          showCustomSnackBar(context, "Decrypted successfully!");
+                          showCustomSnackBar(
+                            context,
+                            "Decrypted successfully!",
+                          );
                         } catch (e) {
                           showCustomSnackBar(context, e.toString());
                         }

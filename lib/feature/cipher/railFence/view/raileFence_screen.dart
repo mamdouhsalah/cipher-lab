@@ -69,7 +69,7 @@ class RailFenceScreen extends StatelessWidget {
                   SizedBox(width: 12.w),
                   Column(
                     children: [
-                      const Text("Break Mode"),
+                      const Text("Auto-break"),
                       Switch(
                         activeColor: Colors.amber,
                         value: provider.isBreakMode,
